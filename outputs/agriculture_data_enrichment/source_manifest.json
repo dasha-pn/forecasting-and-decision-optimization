@@ -1,0 +1,18 @@
+{
+  "official_dataset": "https://stat.gov.ua/uk/datasets/realizatsiya-produktsiyi-silskoho-hospodarstva-pidpryyemstvamy-ta-hospodarstvamy",
+  "archive": "dataset_2026-12-12T13_32_00.171092130Z_DEFAULT_INTEGRATION_SSSU_DF_SALE_AGR_PROD_BY_ENTRPRS_HSHLD_LATEST.csv.zip",
+  "member": "dataset_2026-12-12T13_32_00.171092130Z_DEFAULT_INTEGRATION_SSSU_DF_SALE_AGR_PROD_BY_ENTRPRS_HSHLD_LATEST.csv",
+  "years": [
+    2015,
+    2025
+  ],
+  "monthly_method": "difference cumulative price times quantity / difference cumulative quantity; no missing endpoint substitution",
+  "cpi_basis": "annual average, constant 2025 UAH",
+  "limitations": [
+    "national market proxies",
+    "rounded cumulative observations",
+    "coverage changes and revisions",
+    "no real-time backtest",
+    "tariffs and capacity not observed"
+  ]
+}

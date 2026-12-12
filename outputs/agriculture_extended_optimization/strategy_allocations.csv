@@ -1,0 +1,25 @@
+strategy,crop,available_tonnes,hold_tonnes,sell_now_tonnes
+Reserve-only,barley,2524.6,252.46,2272.14
+Reserve-only,maize,13297.2,1329.7200000000003,11967.48
+Reserve-only,rapeseed,7851.6,785.1600000000001,7066.4400000000005
+Reserve-only,soybeans,3171.4,317.14000000000004,2854.26
+Reserve-only,sunflower,1393.3,139.33,1253.97
+Reserve-only,wheat,9161.4,916.14,8245.26
+Original LP,barley,2524.6,252.46,2272.14
+Original LP,maize,13297.2,1329.7200000000003,11967.48
+Original LP,rapeseed,7851.6,7851.6,0.0
+Original LP,soybeans,3171.4,3171.4,0.0
+Original LP,sunflower,1393.3,1393.3,0.0
+Original LP,wheat,9161.4,8958.548000000004,202.85199999999531
+Market-enriched LP,barley,2524.6,252.46,2272.14
+Market-enriched LP,maize,13297.2,1329.7200000000003,11967.48
+Market-enriched LP,rapeseed,7851.6,7851.6,0.0
+Market-enriched LP,soybeans,3171.4,3171.4,0.0
+Market-enriched LP,sunflower,1393.3,1393.3,0.0
+Market-enriched LP,wheat,9161.4,8958.548000000004,202.85199999999531
+Extended LP,barley,2524.6,252.46,2272.14
+Extended LP,maize,13297.2,1329.7200000000003,11967.48
+Extended LP,rapeseed,7851.6,785.1600000000001,7066.4400000000005
+Extended LP,soybeans,3171.4,3171.4,0.0
+Extended LP,sunflower,1393.3,1393.3,0.0
+Extended LP,wheat,9161.4,916.14,8245.26

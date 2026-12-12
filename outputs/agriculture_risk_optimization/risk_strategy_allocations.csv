@@ -1,0 +1,97 @@
+variant,strategy,crop,hold_tonnes,sell_now_tonnes,available_tonnes
+raw,Reserve-only,barley,252.46,2272.14,2524.6
+raw,Reserve-only,maize,1329.7200000000005,11967.48,13297.2
+raw,Reserve-only,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,Reserve-only,soybeans,317.14000000000004,2854.26,3171.4
+raw,Reserve-only,sunflower,139.33,1253.97,1393.3
+raw,Reserve-only,wheat,916.14,8245.26,9161.4
+raw,Deterministic Extended LP,barley,252.46,2272.14,2524.6
+raw,Deterministic Extended LP,maize,1329.7200000000005,11967.48,13297.2
+raw,Deterministic Extended LP,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,Deterministic Extended LP,soybeans,3171.4,0.0,3171.4
+raw,Deterministic Extended LP,sunflower,1393.3,0.0,1393.3
+raw,Deterministic Extended LP,wheat,916.14,8245.26,9161.4
+raw,CVaR lambda=0,barley,252.46,2272.14,2524.6
+raw,CVaR lambda=0,maize,1329.7200000000005,11967.48,13297.2
+raw,CVaR lambda=0,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,CVaR lambda=0,soybeans,3171.4,0.0,3171.4
+raw,CVaR lambda=0,sunflower,1393.3,0.0,1393.3
+raw,CVaR lambda=0,wheat,916.14,8245.26,9161.4
+raw,CVaR lambda=0.1,barley,252.46,2272.14,2524.6
+raw,CVaR lambda=0.1,maize,1329.7200000000005,11967.48,13297.2
+raw,CVaR lambda=0.1,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,CVaR lambda=0.1,soybeans,3171.4,0.0,3171.4
+raw,CVaR lambda=0.1,sunflower,1262.6732452745748,130.62675472542514,1393.3
+raw,CVaR lambda=0.1,wheat,916.14,8245.26,9161.4
+raw,CVaR lambda=0.25,barley,252.46,2272.14,2524.6
+raw,CVaR lambda=0.25,maize,1329.7200000000005,11967.48,13297.2
+raw,CVaR lambda=0.25,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,CVaR lambda=0.25,soybeans,380.7756881272037,2790.624311872796,3171.4
+raw,CVaR lambda=0.25,sunflower,139.33,1253.97,1393.3
+raw,CVaR lambda=0.25,wheat,916.14,8245.26,9161.4
+raw,CVaR lambda=0.5,barley,252.46,2272.14,2524.6
+raw,CVaR lambda=0.5,maize,1329.7200000000005,11967.48,13297.2
+raw,CVaR lambda=0.5,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,CVaR lambda=0.5,soybeans,317.14000000000004,2854.26,3171.4
+raw,CVaR lambda=0.5,sunflower,139.33,1253.97,1393.3
+raw,CVaR lambda=0.5,wheat,916.14,8245.26,9161.4
+raw,CVaR lambda=0.75,barley,252.46,2272.14,2524.6
+raw,CVaR lambda=0.75,maize,1329.7200000000005,11967.48,13297.2
+raw,CVaR lambda=0.75,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,CVaR lambda=0.75,soybeans,317.14000000000004,2854.26,3171.4
+raw,CVaR lambda=0.75,sunflower,139.33,1253.97,1393.3
+raw,CVaR lambda=0.75,wheat,916.14,8245.26,9161.4
+raw,CVaR lambda=1,barley,252.46,2272.14,2524.6
+raw,CVaR lambda=1,maize,1329.7200000000005,11967.48,13297.2
+raw,CVaR lambda=1,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+raw,CVaR lambda=1,soybeans,317.14000000000004,2854.26,3171.4
+raw,CVaR lambda=1,sunflower,139.33,1253.97,1393.3
+raw,CVaR lambda=1,wheat,916.14,8245.26,9161.4
+winsorized,Reserve-only,barley,252.46,2272.14,2524.6
+winsorized,Reserve-only,maize,1329.7200000000005,11967.48,13297.2
+winsorized,Reserve-only,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,Reserve-only,soybeans,317.14000000000004,2854.26,3171.4
+winsorized,Reserve-only,sunflower,139.33,1253.97,1393.3
+winsorized,Reserve-only,wheat,916.14,8245.26,9161.4
+winsorized,Deterministic Extended LP,barley,252.46,2272.14,2524.6
+winsorized,Deterministic Extended LP,maize,1329.7200000000005,11967.48,13297.2
+winsorized,Deterministic Extended LP,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,Deterministic Extended LP,soybeans,3171.4,0.0,3171.4
+winsorized,Deterministic Extended LP,sunflower,1393.3,0.0,1393.3
+winsorized,Deterministic Extended LP,wheat,916.14,8245.26,9161.4
+winsorized,CVaR lambda=0,barley,252.46,2272.14,2524.6
+winsorized,CVaR lambda=0,maize,1329.7200000000005,11967.48,13297.2
+winsorized,CVaR lambda=0,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,CVaR lambda=0,soybeans,3171.4,0.0,3171.4
+winsorized,CVaR lambda=0,sunflower,1393.3,0.0,1393.3
+winsorized,CVaR lambda=0,wheat,916.14,8245.26,9161.4
+winsorized,CVaR lambda=0.1,barley,252.46,2272.14,2524.6
+winsorized,CVaR lambda=0.1,maize,1329.7200000000005,11967.48,13297.2
+winsorized,CVaR lambda=0.1,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,CVaR lambda=0.1,soybeans,3171.4,0.0,3171.4
+winsorized,CVaR lambda=0.1,sunflower,1393.3,0.0,1393.3
+winsorized,CVaR lambda=0.1,wheat,916.14,8245.26,9161.4
+winsorized,CVaR lambda=0.25,barley,252.46,2272.14,2524.6
+winsorized,CVaR lambda=0.25,maize,1329.7200000000005,11967.48,13297.2
+winsorized,CVaR lambda=0.25,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,CVaR lambda=0.25,soybeans,317.14000000000004,2854.26,3171.4
+winsorized,CVaR lambda=0.25,sunflower,139.33,1253.97,1393.3
+winsorized,CVaR lambda=0.25,wheat,916.14,8245.26,9161.4
+winsorized,CVaR lambda=0.5,barley,252.46,2272.14,2524.6
+winsorized,CVaR lambda=0.5,maize,1329.7200000000005,11967.48,13297.2
+winsorized,CVaR lambda=0.5,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,CVaR lambda=0.5,soybeans,317.14000000000004,2854.26,3171.4
+winsorized,CVaR lambda=0.5,sunflower,139.33,1253.97,1393.3
+winsorized,CVaR lambda=0.5,wheat,916.14,8245.26,9161.4
+winsorized,CVaR lambda=0.75,barley,252.46,2272.14,2524.6
+winsorized,CVaR lambda=0.75,maize,1329.7200000000005,11967.48,13297.2
+winsorized,CVaR lambda=0.75,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,CVaR lambda=0.75,soybeans,317.14000000000004,2854.26,3171.4
+winsorized,CVaR lambda=0.75,sunflower,139.33,1253.97,1393.3
+winsorized,CVaR lambda=0.75,wheat,916.14,8245.26,9161.4
+winsorized,CVaR lambda=1,barley,252.46,2272.14,2524.6
+winsorized,CVaR lambda=1,maize,1329.7200000000005,11967.48,13297.2
+winsorized,CVaR lambda=1,rapeseed,785.1600000000001,7066.4400000000005,7851.6
+winsorized,CVaR lambda=1,soybeans,317.14000000000004,2854.26,3171.4
+winsorized,CVaR lambda=1,sunflower,139.33,1253.97,1393.3
+winsorized,CVaR lambda=1,wheat,916.14,8245.26,9161.4

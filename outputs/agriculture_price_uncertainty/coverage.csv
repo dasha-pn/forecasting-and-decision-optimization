@@ -1,0 +1,7 @@
+crop,monthly_prices,three_month_returns,joint_training_returns,joint_evaluation_returns
+barley,121,108,72,26
+maize,121,108,72,26
+rapeseed,118,102,72,26
+soybeans,120,106,72,26
+sunflower,121,108,72,26
+wheat,121,108,72,26

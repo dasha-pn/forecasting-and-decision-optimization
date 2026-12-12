@@ -1,0 +1,25 @@
+factor,value,feasible,solver_status,npv_uah,held_tonnes,immediate_revenue_uah
+duration_days,30.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),472641341.18034565,22621.22920227662,184041233.64400002
+duration_days,60.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),466508044.4583503,21455.748254927646,184041233.64400005
+duration_days,90.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+duration_days,120.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),459552487.51843315,7848.18,337788426.168
+tariff_uah_per_t_day,3.25,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),463177940.5001861,16093.439999999999,267835640.328
+tariff_uah_per_t_day,4.5,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+tariff_uah_per_t_day,5.5,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461300495.0447335,7848.18,337788426.168
+tariff_uah_per_t_day,8.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),459594472.0423624,7848.18,337788426.168
+annual_financing_rate,0.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),470343636.28976715,20100.32612052064,184041233.64400005
+annual_financing_rate,0.1,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),463693650.5664844,20100.32612052064,184041233.64400005
+annual_financing_rate,0.15,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+annual_financing_rate,0.25,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),459455554.54777837,7848.18,337788426.168
+loss_fraction,0.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),462622428.4641842,7848.18,337788426.168
+loss_fraction,0.005,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+loss_fraction,0.01,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461343380.0271797,7848.18,337788426.168
+loss_fraction,0.02,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),460064331.59017515,7848.18,337788426.168
+cash_share,0.25,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+cash_share,0.4,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+cash_share,0.6,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+cash_share,0.95,False,The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound),,,
+capacity_share,0.4,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+capacity_share,0.6,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+capacity_share,0.8,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168
+capacity_share,1.0,True,Optimization terminated successfully. (HiGHS Status 7: Optimal),461982904.245682,7848.18,337788426.168

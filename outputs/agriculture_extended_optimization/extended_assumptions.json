@@ -1,0 +1,17 @@
+{
+  "storage_days": 90,
+  "tariff_uah_per_t_day": 4.5,
+  "loss_fraction": 0.005,
+  "annual_financing_rate": 0.15,
+  "minimum_immediate_cash_share": 0.4,
+  "minimum_immediate_cash_uah": 184041233.64400002,
+  "capacity_space_units": 22561.269000000004,
+  "minimum_reserve_fraction": 0.1,
+  "capacity_share": 0.6,
+  "price_source": "Notebook 06: official national annual 2025 prices",
+  "tariff_reference": "https://grainbaseuk.com/andrushivskyy-elevator",
+  "tariff_note": "illustrative uniform rate informed by wheat/barley tariff; not farm-specific",
+  "future_growth_source": "original illustrative LP assumptions; not forecasts",
+  "expense_timing": "storage costs assumed paid at end of horizon",
+  "assumptions_are_illustrative": true
+}

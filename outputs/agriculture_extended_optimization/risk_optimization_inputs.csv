@@ -1,0 +1,7 @@
+crop,available_tonnes,market_price_uah_per_tonne,assumed_growth_fraction,space_units_per_tonne,minimum_hold_tonnes,deterministic_extended_hold_tonnes
+barley,2524.6,8437.4,0.07,1.0,252.46,252.46
+maize,13297.2,8430.1,0.06,1.05,1329.7200000000003,1329.7200000000003
+rapeseed,7851.6,20912.6,0.05,0.95,785.1600000000001,785.1600000000001
+soybeans,3171.4,16203.7,0.1,1.0,317.14000000000004,3171.4
+sunflower,1393.3,23967.7,0.08,0.95,139.33,1393.3
+wheat,9161.4,8484.0,0.08,1.0,916.14,916.14

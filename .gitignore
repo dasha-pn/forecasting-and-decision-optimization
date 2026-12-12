@@ -233,3 +233,10 @@ __pycache__/
 # macOS system files
 .DS_Store
 __MACOSX/
+
+# External agricultural source data
+/data/agriculture/external/
+
+# Large generated scenario-level outputs
+/outputs/agriculture_price_uncertainty/deterministic_scenario_outcomes.csv
+/outputs/agriculture_risk_optimization/risk_scenario_outcomes.csv

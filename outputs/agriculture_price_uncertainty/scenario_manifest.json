@@ -1,0 +1,50 @@
+{
+  "crop_order": [
+    "barley",
+    "maize",
+    "rapeseed",
+    "soybeans",
+    "sunflower",
+    "wheat"
+  ],
+  "scenario_count_per_file": 5000,
+  "weight_per_scenario": 0.0002,
+  "price_units": "UAH per tonne",
+  "horizon": "three calendar months approximates 90 days",
+  "training_cutoff": "2022-12-01",
+  "optimization_pool_size": 72,
+  "evaluation_pool_size": 26,
+  "evaluation_first_end_month": "2023-05-01",
+  "raw_scale": {
+    "barley": 1.055553160454423,
+    "maize": 0.9958528096713511,
+    "rapeseed": 1.0195844063159074,
+    "soybeans": 1.098612272254201,
+    "sunflower": 1.0910511953221769,
+    "wheat": 1.064179825798112
+  },
+  "winsorized_scale": {
+    "barley": 1.0541504977380807,
+    "maize": 1.0476134113439857,
+    "rapeseed": 1.0292115060002016,
+    "soybeans": 1.1016362909599522,
+    "sunflower": 1.0917220914477552,
+    "wheat": 1.0654989540791364
+  },
+  "winsor_quantiles": [
+    0.025,
+    0.975
+  ],
+  "seeds": [
+    42,
+    43
+  ],
+  "primary_variant": "raw",
+  "limitations": [
+    "overlapping historical windows",
+    "small and nonstationary historical pools",
+    "reconstructed prices from rounded cumulative values",
+    "national market proxies",
+    "assumed growth, not forecasts"
+  ]
+}

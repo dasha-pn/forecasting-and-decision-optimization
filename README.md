@@ -62,17 +62,27 @@ forecasting-and-decision-optimization/
 │       ├── 02_agriculture_costs_inventory.ipynb
 │       ├── 03_agriculture_eda.ipynb
 │       ├── 04_agriculture_optimization.ipynb
-│       └── 05_agriculture_scenarios.ipynb
+│       ├── 05_agriculture_scenarios.ipynb
+│       ├── 06_agriculture_data_enrichment.ipynb
+│       ├── 07_agriculture_extended_optimization.ipynb
+│       ├── 08_agriculture_price_uncertainty.ipynb
+│       └── 09_agriculture_risk_optimization.ipynb
 │
 ├── data/
 │   └── agriculture/
-│       ├── raw/                  # Local source PDF reports
-│       └── processed/            # Generated structured datasets
+│       ├── raw/
+│       ├── external/
+│       │   └── market_prices/
+│       └── processed/
 │
 ├── outputs/
 │   ├── agriculture_eda/
 │   ├── agriculture_optimization/
-│   └── agriculture_scenarios/
+│   ├── agriculture_scenarios/
+│   ├── agriculture_data_enrichment/
+│   ├── agriculture_extended_optimization/
+│   ├── agriculture_price_uncertainty/
+│   └── agriculture_risk_optimization/
 │
 ├── requirements.txt
 ├── README.md
@@ -671,6 +681,123 @@ outputs/agriculture_scenarios/
 └── scenario_findings.md
 ```
 
+## 14.1. Agricultural Data Enrichment
+
+**Notebook:** `06_agriculture_data_enrichment.ipynb`
+
+The agricultural dataset is enriched with external market
+and economic information.
+
+Main activities include:
+
+- Integration of official Ukrainian agricultural selling prices.
+- Reconstruction of monthly market prices from cumulative statistics.
+- Inflation adjustment of production costs to constant 2025 UAH.
+- Analysis of nominal and real production costs.
+- Data coverage and source validation.
+
+The enrichment reduces reliance on manually specified market
+prices and improves the economic interpretation of the model.
+
+**Data source:** State Statistics Service of Ukraine.
+
+https://stat.gov.ua/uk/datasets/realizatsiya-produktsiyi-silskoho-hospodarstva-pidpryyemstvamy-ta-hospodarstvamy
+
+**Outputs:** `outputs/agriculture_data_enrichment/`
+
+---
+
+## 14.2. Extended Agricultural Optimization
+
+**Notebook:** `07_agriculture_extended_optimization.ipynb`
+
+The baseline linear programming model is extended using
+observed national agricultural market prices and additional
+economic constraints.
+
+The extended model incorporates:
+
+- Market-based selling prices.
+- Storage tariffs and a 90-day storage horizon.
+- Storage losses.
+- Discounted future revenue and financing costs.
+- Crop-specific storage requirements.
+- Minimum immediate cash requirements.
+- Minimum inventory reserves.
+- Sensitivity analysis.
+
+Storage tariffs, capacity, financing rates and expected future
+price growth remain illustrative modeling assumptions.
+
+**Outputs:** `outputs/agriculture_extended_optimization/`
+
+---
+
+## 14.3. Agricultural Price Uncertainty
+
+**Notebook:** `08_agriculture_price_uncertainty.ipynb`
+
+Historical agricultural prices are used to model uncertainty
+through joint empirical bootstrap simulation.
+
+Main activities include:
+
+- Estimation of three-month historical price changes.
+- Analysis of cross-crop price dependence.
+- Chronological separation of historical optimization
+  and evaluation periods.
+- Generation of 5,000 scenarios per scenario set.
+- Raw and winsorized price-change specifications.
+- Evaluation of fixed inventory allocation policies.
+
+The generated scenarios preserve historical cross-crop
+dependence and provide inputs for stochastic optimization.
+
+**Outputs:** `outputs/agriculture_price_uncertainty/`
+
+---
+
+## 14.4. Risk-Aware Agricultural Optimization
+
+**Notebook:** `09_agriculture_risk_optimization.ipynb`
+
+The extended inventory optimization model is formulated as
+a stochastic linear programming problem.
+
+The objective combines expected net present value (NPV)
+with Conditional Value at Risk (CVaR), measuring average
+NPV in the worst 5% of scenarios.
+
+The experiments include:
+
+- Risk-neutral and risk-averse optimization.
+- Six risk-aversion parameter values.
+- Comparison with deterministic and reserve-only strategies.
+- Out-of-sample scenario evaluation.
+- Risk-return trade-off analysis.
+- Sensitivity to extreme price changes.
+
+### Selected Held-Out Results
+
+| Strategy | Expected NPV (million UAH) | CVaR (million UAH) |
+|----------|---------------------------:|-------------------:|
+| Deterministic Extended LP | 463.432 | 440.333 |
+| CVaR, lambda = 0.10 | 463.180 | 440.693 |
+| CVaR, lambda = 0.25 | 459.910 | 450.136 |
+| CVaR, lambda = 0.50 | 459.885 | 450.106 |
+| Reserve-only | 459.885 | 450.106 |
+
+The results demonstrate a trade-off between expected
+economic return and downside risk.
+
+These results are conditional on historical price scenarios
+and illustrative operational assumptions. They do not
+represent verified commercial profits.
+
+**Outputs:** `outputs/agriculture_risk_optimization/`
+
+---
+
 ---
 
 # Part III. Technical Implementation
@@ -764,6 +891,20 @@ The archive should contain both reporting forms for each year from 2021 to 2025.
 
 The source archive is not included in the current repository.
 
+### External Market Data
+
+Notebook 06 additionally requires the original agricultural
+market-price ZIP archives from the State Statistics Service
+of Ukraine.
+
+Place the three archives in:
+
+`data/agriculture/external/market_prices/`
+
+Keep the original ZIP files without extracting them.
+
+The external source archives are not included in the repository.
+
 ### Execution Order
 
 Run:
@@ -778,6 +919,14 @@ Run:
 4. notebooks/agriculture/04_agriculture_optimization.ipynb
 
 5. notebooks/agriculture/05_agriculture_scenarios.ipynb
+
+6. notebooks/agriculture/06_agriculture_data_enrichment.ipynb
+
+7. notebooks/agriculture/07_agriculture_extended_optimization.ipynb
+
+8. notebooks/agriculture/08_agriculture_price_uncertainty.ipynb
+
+9. notebooks/agriculture/09_agriculture_risk_optimization.ipynb
 ```
 
 Each notebook should be executed using **Run All**.
@@ -796,6 +945,14 @@ outputs/agriculture_eda/
 outputs/agriculture_optimization/
 
 outputs/agriculture_scenarios/
+
+outputs/agriculture_data_enrichment/
+
+outputs/agriculture_extended_optimization/
+
+outputs/agriculture_price_uncertainty/
+
+outputs/agriculture_risk_optimization/
 ```
 
 Some derived analysis artifacts may be included in the repository, but the complete workflow requires the original input files to reproduce them.
@@ -866,6 +1023,18 @@ Passing CI therefore does not guarantee that every notebook can reproduce all nu
 
 The project demonstrates the relationship between forecasting and decision optimization.
 
+### Data Enrichment
+
+Official agricultural market prices and inflation-adjusted
+production costs improve the economic grounding of the
+agricultural analysis.
+
+### Uncertainty-Aware Decision Making
+
+Joint bootstrap simulation and CVaR-based stochastic
+optimization demonstrate how inventory decisions can
+account for uncertain future prices and downside risk.
+
 ### Predictive Analytics
 
 Historical retail sales are modeled using statistical, machine learning, and neural forecasting approaches.
@@ -916,26 +1085,32 @@ Some PDF extraction results remain subject to manual source-document review.
 
 ### Optimization Assumptions
 
-The optimization model assumes:
+The agricultural optimization models rely on:
 
-- A single decision period.
+- A single-period storage decision.
 - Deterministic available inventory.
-- Illustrative selling prices.
-- Illustrative future price changes.
-- Illustrative holding costs.
-- Illustrative warehouse capacity.
+- National market prices as enterprise-level price proxies.
+- Illustrative storage capacity and operating costs.
+- Illustrative financing rates and storage losses.
 - Fixed minimum inventory reserves.
+- Assumed expected future price growth.
 
-The model does not explicitly include:
+The historical bootstrap is limited by overlapping
+observations, structural changes in the agricultural market
+and the relatively small historical evaluation pool.
+
+The models do not explicitly include:
 
 - Transportation network routing.
-- Warehouse locations.
-- Storage facility operating schedules.
-- Real physical storage volumes.
-- Product quality degradation.
-- Detailed demand constraints.
-- Transaction costs or financing constraints.
-- Stochastic market-price forecasting.
+- Multiple warehouse locations.
+- Detailed facility operating schedules.
+- Multi-period inventory planning.
+- Detailed customer demand constraints.
+
+The results should be interpreted as conditional
+decision-making experiments rather than calibrated price
+forecasts or verified commercial recommendations.
+
 
 ### Interpretation
 
@@ -952,9 +1127,6 @@ Actual deployment would require validated market prices, facility specifications
 Potential extensions include:
 
 - Integrating actual warehouse capacities and storage tariffs.
-- Incorporating historical market prices.
-- Using probabilistic or scenario-based price forecasts.
-- Adding uncertainty-aware optimization.
 - Modeling multiple warehouses.
 - Integrating transportation costs.
 - Introducing a multi-period inventory planning horizon.
