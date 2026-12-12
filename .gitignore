@@ -229,3 +229,7 @@ data/processed/
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# macOS system files
+.DS_Store
+__MACOSX/

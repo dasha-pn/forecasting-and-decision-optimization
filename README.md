@@ -42,20 +42,27 @@ forecasting-and-decision-optimization/
 │       └── ci.yml
 │
 ├── notebooks/
-│   │
-│   ├── 01_retail_data_audit.ipynb
-│   ├── 02_classical_forecasting.ipynb
-│   ├── 03_calendar_state_space_forecasting.ipynb
-│   ├── 04_ml_forecasting.ipynb
-│   ├── 05_dl_forecasting.ipynb
-│   ├── 06_nbeats_tft_forecasting.ipynb
-│   ├── 07_model_comparison_and_test.ipynb
-│   │
-│   ├── 01_agriculture_pdf_extraction.ipynb
-│   ├── 02_agriculture_costs_inventory.ipynb
-│   ├── 03_agriculture_eda.ipynb
-│   ├── 04_agriculture_optimization.ipynb
-│   └── 05_agriculture_scenarios.ipynb
+│   ├── retail/
+│   │   ├── 01_retail_data_audit.ipynb
+│   │   ├── 02_classical_forecasting.ipynb
+│   │   ├── 03_calendar_state_space_forecasting.ipynb
+│   │   ├── 04_ml_forecasting.ipynb
+│   │   ├── 05_dl_forecasting.ipynb
+│   │   ├── 06_nbeats_tft_forecasting.ipynb
+│   │   ├── 07_model_comparison_and_test.ipynb
+│   │   ├── 08_retail_data_enrichment.ipynb
+│   │   ├── 09_retail_signal_processing.ipynb
+│   │   ├── 10_retail_feature_ablation.ipynb
+│   │   ├── 11_retail_granularity.ipynb
+│   │   ├── 12_retail_explainability.ipynb
+│   │   ├── 13_retail_probabilistic_forecasting.ipynb
+│   │   └── 14_retail_demand_forecasting.ipynb
+│   └── agriculture/
+│       ├── 01_agriculture_pdf_extraction.ipynb
+│       ├── 02_agriculture_costs_inventory.ipynb
+│       ├── 03_agriculture_eda.ipynb
+│       ├── 04_agriculture_optimization.ipynb
+│       └── 05_agriculture_scenarios.ipynb
 │
 ├── data/
 │   └── agriculture/
@@ -73,9 +80,9 @@ forecasting-and-decision-optimization/
 └── LICENSE
 ```
 
-The retail notebooks follow a separate forecasting workflow.
+The retail notebooks are located in `notebooks/retail/` and follow a separate forecasting workflow.
 
-Agricultural notebooks are numbered independently and should be executed in ascending order.
+Agricultural notebooks are located in `notebooks/agriculture/`, are numbered independently and should be executed in ascending order.
 
 Raw agricultural reports and processed source datasets are excluded from version control to protect potentially sensitive enterprise information.
 
@@ -762,15 +769,15 @@ The source archive is not included in the current repository.
 Run:
 
 ```text
-1. notebooks/01_agriculture_pdf_extraction.ipynb
+1. notebooks/agriculture/01_agriculture_pdf_extraction.ipynb
 
-2. notebooks/02_agriculture_costs_inventory.ipynb
+2. notebooks/agriculture/02_agriculture_costs_inventory.ipynb
 
-3. notebooks/03_agriculture_eda.ipynb
+3. notebooks/agriculture/03_agriculture_eda.ipynb
 
-4. notebooks/04_agriculture_optimization.ipynb
+4. notebooks/agriculture/04_agriculture_optimization.ipynb
 
-5. notebooks/05_agriculture_scenarios.ipynb
+5. notebooks/agriculture/05_agriculture_scenarios.ipynb
 ```
 
 Each notebook should be executed using **Run All**.

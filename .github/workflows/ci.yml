@@ -37,7 +37,7 @@ jobs:
           from pathlib import Path
           import nbformat
 
-          notebooks = sorted(Path('notebooks').glob('*.ipynb'))
+          notebooks = sorted(Path('notebooks').rglob('*.ipynb'))
           assert notebooks, 'No notebooks found'
           for path in notebooks:
               nb = nbformat.read(path, as_version=4)
