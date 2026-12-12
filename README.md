@@ -798,8 +798,6 @@ represent verified commercial profits.
 
 ---
 
----
-
 # Part III. Technical Implementation
 
 ## 15. Technologies
