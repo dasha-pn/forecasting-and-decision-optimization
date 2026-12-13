@@ -10,10 +10,14 @@ The project demonstrates how historical data can support both predictive and pre
 - **Prescriptive analytics:** What decisions should be made under resource constraints?
 - **Scenario analysis:** How do optimal decisions change under different assumptions?
 
-The project consists of two complementary parts:
+The project consists of three complementary components:
 
 1. Retail sales forecasting using a Kaggle dataset.
-2. Agricultural inventory analysis and warehouse allocation optimization using Ukrainian statistical reports.
+2. Agricultural inventory analysis and warehouse
+   allocation optimization using Ukrainian statistical reports.
+3. Integrated forecast-to-decision analysis combining
+   retail demand forecasts with deterministic, stochastic,
+   and risk-aware inventory optimization methods.
 
 ---
 
@@ -29,6 +33,10 @@ The main objectives are to:
 6. Provide explainable, data-driven decision recommendations.
 7. Simulate alternative warehouse management scenarios.
 8. Ensure reproducibility through structured notebooks and automated CI checks.
+9. Integrate probabilistic demand forecasts into inventory
+   optimization under uncertainty.
+10. Evaluate the relationship between forecast accuracy,
+    economic performance, service levels, and downside risk.
 
 ---
 
@@ -57,7 +65,7 @@ forecasting-and-decision-optimization/
 │   │   ├── 12_retail_explainability.ipynb
 │   │   ├── 13_retail_probabilistic_forecasting.ipynb
 │   │   └── 14_retail_demand_forecasting.ipynb
-│   └── agriculture/
+│   ├── agriculture/
 │       ├── 01_agriculture_pdf_extraction.ipynb
 │       ├── 02_agriculture_costs_inventory.ipynb
 │       ├── 03_agriculture_eda.ipynb
@@ -67,6 +75,10 @@ forecasting-and-decision-optimization/
 │       ├── 07_agriculture_extended_optimization.ipynb
 │       ├── 08_agriculture_price_uncertainty.ipynb
 │       └── 09_agriculture_risk_optimization.ipynb
+│   └── integration/
+│       ├── 01_forecast_to_decision.ipynb
+│       ├── 02_integrated_optimization.ipynb
+│       └── 03_integrated_evaluation.ipynb
 │
 ├── data/
 │   └── agriculture/
@@ -82,7 +94,11 @@ forecasting-and-decision-optimization/
 │   ├── agriculture_data_enrichment/
 │   ├── agriculture_extended_optimization/
 │   ├── agriculture_price_uncertainty/
-│   └── agriculture_risk_optimization/
+│   ├── agriculture_risk_optimization/
+│   └── integration/
+│       ├── 01_forecast_to_decision/
+│       ├── 02_integrated_optimization/
+│       └── 03_integrated_evaluation/
 │
 ├── requirements.txt
 ├── README.md
@@ -798,6 +814,167 @@ represent verified commercial profits.
 
 ---
 
+## 14.5. Integrated Forecast-to-Decision Framework
+
+The integration stage connects retail demand forecasting
+with the optimization methodology developed in the
+agricultural component.
+
+The agricultural and retail datasets represent different
+real-world systems. Therefore, the integration transfers
+optimization methods rather than directly combining
+agricultural prices and retail product quantities.
+
+The integrated framework considers:
+
+- Eight retail SKU-level demand series.
+- Three forecasting models.
+- Three chronological validation folds.
+- A four-week inventory planning horizon.
+- 1,000 demand scenarios per model and fold.
+- Inventory carryover and lost sales.
+- Deterministic and stochastic decision policies.
+
+---
+
+## 14.6. Forecast-to-Decision Interface
+
+**Notebook:** `01_forecast_to_decision.ipynb`
+
+This notebook transforms retail forecasting outputs into
+structured inputs for inventory decision-making.
+
+The forecasting models include:
+
+- Seasonal Naive.
+- Historical Ridge.
+- Enriched Ridge.
+
+The notebook evaluates seven baseline inventory policies
+based on historical demand, point forecasts, and the
+80th percentile of probabilistic demand scenarios.
+
+Evaluation metrics include:
+
+- Fill rate.
+- Stockout rate.
+- Unfulfilled demand.
+- Ending inventory.
+- Inventory holding exposure.
+
+**Outputs:** `outputs/integration/01_forecast_to_decision/`
+
+---
+
+## 14.7. Integrated Stochastic Inventory Optimization
+
+**Notebook:** `02_integrated_optimization.ipynb`
+
+The inventory planning problem is formulated as a
+multi-period linear programming model under demand
+uncertainty.
+
+The implemented strategies include:
+
+- Deterministic optimization using point forecasts.
+- Risk-neutral stochastic optimization.
+- Risk-aware stochastic optimization with CVaR.
+- Sensitivity analysis of economic assumptions.
+- Budget and receiving-capacity constraints in
+  additional sensitivity experiments.
+
+The objective maximizes an illustrative profit proxy
+based on sales revenue, purchasing costs, inventory
+holding costs, and lost-sales penalties.
+
+### Economic Assumptions
+
+| Parameter | Assumption |
+|-----------|------------|
+| Purchase cost | 65% of reference retail price |
+| Weekly holding cost | 2% of reference retail price |
+| Additional shortage penalty | 15% of reference retail price |
+| Terminal inventory value | Zero |
+| CVaR tail probability | 5% |
+| Risk-aversion weights | 0, 0.25, 0.50 |
+| Optimization scenario subset | 100 scenarios |
+
+The economic parameters are illustrative assumptions,
+not observed operational costs.
+
+Orders are optimized using a continuous LP relaxation.
+
+A total of 57 policy-fold order plans are evaluated.
+
+**Outputs:** `outputs/integration/02_integrated_optimization/`
+
+---
+
+## 14.8. Integrated Evaluation and Final Findings
+
+**Notebook:** `03_integrated_evaluation.ipynb`
+
+The final notebook evaluates the relationship between
+forecasting accuracy and inventory decision quality.
+
+The analysis includes:
+
+- Forecast accuracy comparison using MAE, RMSE and WAPE.
+- Independent reconstruction of inventory outcomes.
+- Paired comparison with baseline inventory policies.
+- Profit and service-level trade-off analysis.
+- Pareto efficiency analysis.
+- Common-scenario CVaR evaluation.
+- Sensitivity analysis.
+- SKU-level inventory performance.
+
+### Forecasting Results
+
+| Model | MAE | RMSE | WAPE (%) |
+|-------|----:|-----:|---------:|
+| Seasonal Naive | 108.20 | 180.37 | 33.73 |
+| Historical Ridge | 94.95 | 149.83 | 29.59 |
+| Enriched Ridge | 100.78 | 164.71 | 31.41 |
+
+### Selected Inventory Decision Results
+
+| Model | Strategy | Profit Proxy | Fill Rate (%) |
+|-------|----------|-------------:|--------------:|
+| Historical Ridge | Forecast Order | 405,653.92 | 87.80 |
+| Historical Ridge | Deterministic LP | 406,213.75 | 87.74 |
+| Enriched Ridge | Deterministic LP | 399,962.84 | 85.26 |
+| Enriched Ridge | Stochastic Mean | 383,592.54 | 78.71 |
+| Enriched Ridge | CVaR (0.25) | 351,507.21 | 75.58 |
+| Enriched Ridge | CVaR (0.50) | 317,786.63 | 72.30 |
+| Enriched Ridge | Scenario Q80 | 302,366.19 | 94.21 |
+
+### Main Findings
+
+- Historical Ridge achieves the lowest validation
+  forecasting error.
+- Historical Ridge combined with deterministic linear
+  programming achieves the highest observed validation
+  profit proxy among the evaluated policies.
+- Enriched Ridge with the Scenario Q80 policy achieves
+  the highest observed fill rate.
+- Higher service levels can require substantially
+  greater inventory investment.
+- Risk-aware optimization trades expected modeled
+  profit against downside exposure.
+- More complex forecasting and optimization methods
+  do not necessarily produce better observed decisions.
+- Forecast accuracy should be evaluated together with
+  economic and operational decision metrics.
+
+The reported results are descriptive validation outcomes
+under illustrative economic assumptions. They are not
+verified commercial profits or independent final-test
+results.
+
+**Outputs:** `outputs/integration/03_integrated_evaluation/`
+
+---
+
 # Part III. Technical Implementation
 
 ## 15. Technologies
@@ -969,6 +1146,13 @@ The retail forecasting experiments should be executed in the following order:
 05_dl_forecasting.ipynb
 06_nbeats_tft_forecasting.ipynb
 07_model_comparison_and_test.ipynb
+08_retail_data_enrichment.ipynb
+09_retail_signal_processing.ipynb
+10_retail_feature_ablation.ipynb
+11_retail_granularity.ipynb
+12_retail_explainability.ipynb
+13_retail_probabilistic_forecasting.ipynb
+14_retail_demand_forecasting.ipynb
 ```
 
 The notebooks may depend on locally generated datasets and intermediate forecasting outputs.
@@ -978,6 +1162,32 @@ Inspect the input-path configuration in the first retail notebook and supply the
 The retail source dataset is not bundled with this repository.
 
 Deep learning experiments may require additional computation time and access to a suitable runtime.
+
+---
+
+## 18.1. Reproducing the Integrated Analysis
+
+Execute the integration notebooks in the following order:
+
+1. `notebooks/integration/01_forecast_to_decision.ipynb`
+2. `notebooks/integration/02_integrated_optimization.ipynb`
+3. `notebooks/integration/03_integrated_evaluation.ipynb`
+
+Notebook 01 uses the forecasting outputs generated
+by the retail forecasting workflow.
+
+Notebook 02 uses the standardized demand forecasts,
+scenarios, and baseline policies exported by Notebook 01.
+
+Notebook 03 evaluates the frozen policies and results
+from Notebooks 01 and 02.
+
+The integration notebooks do not require additional
+external datasets or Python dependencies.
+
+Generated results are stored in:
+
+`outputs/integration/`
 
 ---
 
@@ -1053,6 +1263,18 @@ Marginal benefits, storage priorities, active constraints, and shadow prices pro
 
 Alternative storage capacities, prices, costs, and available inventory quantities are used to examine the sensitivity of the optimization results.
 
+### Forecast-to-Decision Integration
+
+The integrated framework demonstrates how demand forecasts
+can support multi-period inventory planning under uncertainty.
+
+The project extends traditional forecasting evaluation
+by considering economic performance, service levels,
+inventory exposure, and downside risk.
+
+A common evaluation framework compares baseline,
+deterministic, stochastic, and CVaR-based decisions.
+
 ---
 
 ## 21. Limitations
@@ -1109,6 +1331,26 @@ The results should be interpreted as conditional
 decision-making experiments rather than calibrated price
 forecasts or verified commercial recommendations.
 
+### Integrated Analysis
+
+The integrated experiments have the following limitations:
+
+- Recorded retail sales are used as a proxy for demand.
+- Economic parameters are illustrative rather than
+  observed operational costs.
+- Inventory optimization uses continuous order quantities.
+- Historical validation covers only three folds.
+- Demand scenarios are model-generated.
+- Scenario-based risk estimates are not independent
+  out-of-sample forecasts.
+- The integration experiments do not use an independent
+  final test period.
+- Agricultural and retail datasets represent separate
+  real-world systems.
+
+The integration demonstrates methodological transfer
+rather than a physical connection between the datasets.
+
 
 ### Interpretation
 
@@ -1120,30 +1362,33 @@ Actual deployment would require validated market prices, facility specifications
 
 ---
 
-## 22. Future Improvements
+## 22. Conclusion
 
-Potential extensions include:
+This project combines time-series forecasting, data
+enrichment, explainable analytics, and decision optimization
+within an applied data science framework.
 
-- Integrating actual warehouse capacities and storage tariffs.
-- Modeling multiple warehouses.
-- Integrating transportation costs.
-- Introducing a multi-period inventory planning horizon.
-- Connecting forecasting outputs directly to optimization decisions.
-- Developing an interactive analytics dashboard.
-- Adding automated data extraction and optimization tests.
-- Expanding reproducibility checks in CI.
+The retail component investigates forecasting accuracy,
+feature engineering, probabilistic forecasting, and
+demand uncertainty.
 
----
+The agricultural component demonstrates how structured
+enterprise data, external market information, linear
+programming, Monte Carlo simulation, and CVaR can support
+inventory decisions under price uncertainty.
 
-## 23. Conclusion
+The integrated component transfers these optimization
+methods to retail inventory planning and connects
+forecasting outputs with operational decisions.
 
-This project combines forecasting, statistical analysis, and optimization within one applied data science workflow.
+The experimental results demonstrate that forecast
+accuracy alone is insufficient for evaluating decision
+quality. Economic performance, service levels, inventory
+exposure, and downside risk must also be considered.
 
-The retail component investigates how different forecasting methods can be developed, evaluated, and compared.
-
-The agricultural component demonstrates how structured enterprise data can support interpretable resource allocation decisions.
-
-By combining exploratory analysis, linear programming, explainability, and scenario simulation, the project illustrates the transition from understanding historical data to making conditional, quantitatively justified decisions.
+Overall, the project demonstrates the transition from
+descriptive and predictive analytics to uncertainty-aware
+prescriptive decision-making.
 
 ---
 

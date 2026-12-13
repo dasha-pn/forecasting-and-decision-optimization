@@ -1,0 +1,27 @@
+{
+  "folds": [
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "Seasonal_Naive",
+    "Historical_Ridge",
+    "Enriched_Ridge"
+  ],
+  "final_test_used": false,
+  "policy_refitting": false,
+  "risk_alpha": 0.05,
+  "risk_distributions": "each model scenario set, equal descriptive weighting across sets and folds",
+  "economics": {
+    "purchase": 0.65,
+    "holding": 0.02,
+    "shortage": 0.15
+  },
+  "limitations": [
+    "recorded sales proxy",
+    "illustrative economics",
+    "three validation folds",
+    "no independent final test"
+  ]
+}

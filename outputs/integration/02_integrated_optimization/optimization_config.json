@@ -1,0 +1,23 @@
+{
+  "ratios": {
+    "purchase": 0.65,
+    "holding": 0.02,
+    "shortage": 0.15
+  },
+  "alpha": 0.05,
+  "risk_weights": [
+    0,
+    0.25,
+    0.5
+  ],
+  "n_training_scenarios": 100,
+  "seed": 2026,
+  "order_integrality": "continuous LP; original integer baselines",
+  "terminal_value": 0,
+  "primary_capacity": null,
+  "primary_budget": null,
+  "price_basis": "historical retail reference price",
+  "final_test_used": false,
+  "scenario_assessment": "full original scenario set, not independent",
+  "economic_assumptions": "illustrative"
+}
