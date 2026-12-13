@@ -1,0 +1,45 @@
+{
+  "folds": [
+    2,
+    3,
+    4
+  ],
+  "models": [
+    "Seasonal_Naive",
+    "Historical_Ridge",
+    "Enriched_Ridge"
+  ],
+  "periods": 4,
+  "days_per_period": 7,
+  "sku_count": 8,
+  "scenario_count": 1000,
+  "scenario_axes": [
+    "config_index",
+    "scenario_id",
+    "week_index_zero_based",
+    "sku_axis"
+  ],
+  "scenario_weight": 0.001,
+  "initial_stock_units": 0,
+  "lead_time_weeks": 0,
+  "shortage_treatment": "lost_sales",
+  "order_timing": "start_of_week",
+  "order_information": "fixed_at_fold_origin",
+  "inventory_carryover": true,
+  "terminal_inventory": "reported_not_valued",
+  "capacity": null,
+  "budget": null,
+  "order_integrality": "baseline integer; optimizer must declare relaxation",
+  "scenario_quantile": 0.8,
+  "target": "gross recorded sales proxy",
+  "price_reference": "median positive daily retail base price over preceding 28 days; not purchase cost",
+  "economic_assumptions": "not supplied",
+  "final_test_used": false,
+  "source_sha256": {
+    "point_forecasts.csv": "4ef4fed60ab8d532d6fc686453be28dd72b82f538cf603bb355e314c54ab8c28",
+    "weekly_demand_scenarios.npz": "63dc91bcc2e097a72c7e34af490b793ffa5beef1fca2d89efd954888b8ee8a1a",
+    "scenario_index.csv": "462118b3ead2bc55fcc65d32b8ba157b3245dc1c140fa55e62e80b1b2f149242",
+    "sku_axis.csv": "102fb58ec1b517c84ef560ab2364a823913bf8219dffafb5a5fc93554c5c7f93",
+    "calibration_audit.csv": "324638590f0dcd8a74685e76bf0cde6393a066b8dd536a77c958dbc9e684e5a9"
+  }
+}
