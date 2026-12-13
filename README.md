@@ -21,6 +21,53 @@ The project consists of three complementary components:
 
 ---
 
+## Team Contributions
+
+### Daryna Shevchuk — Retail Forecasting
+
+- Retail data preprocessing and exploratory data analysis.
+- Classical, machine learning, and deep learning forecasting.
+- Forecasting model comparison and validation.
+- Data enrichment and signal processing.
+- Feature engineering and feature ablation.
+- Temporal granularity analysis.
+- Forecast explainability.
+- Probabilistic demand forecasting and scenario generation.
+- Forecast-to-decision interface and baseline inventory policies.
+
+**Notebooks:**
+- `notebooks/retail/` — 01–14.
+- `notebooks/integration/01_forecast_to_decision.ipynb`.
+
+### Marharyta Paduchak — Agricultural Analysis and Optimization
+
+- Agricultural data extraction and preprocessing.
+- Production cost, crop yield, and inventory analysis.
+- Agricultural data enrichment and inflation adjustment.
+- Deterministic linear programming optimization.
+- Optimization explainability and sensitivity analysis.
+- Historical price uncertainty and Monte Carlo simulation.
+- Stochastic optimization and CVaR-based risk analysis.
+- Integrated multi-period inventory optimization.
+
+**Notebooks:**
+- `notebooks/agriculture/` — 01–09.
+- `notebooks/integration/02_integrated_optimization.ipynb`.
+
+### Joint Contributions
+
+- Design of the integrated forecast-to-decision framework.
+- Integration of forecasting outputs with optimization methods.
+- Comparison of baseline, deterministic, stochastic,
+  and risk-aware inventory policies.
+- Final evaluation and interpretation of experimental results.
+- Project documentation and final conclusions.
+
+**Notebook:**
+- `notebooks/integration/03_integrated_evaluation.ipynb`.
+
+---
+
 ## 1. Project Objectives
 
 The main objectives are to:
@@ -66,15 +113,15 @@ forecasting-and-decision-optimization/
 │   │   ├── 13_retail_probabilistic_forecasting.ipynb
 │   │   └── 14_retail_demand_forecasting.ipynb
 │   ├── agriculture/
-│       ├── 01_agriculture_pdf_extraction.ipynb
-│       ├── 02_agriculture_costs_inventory.ipynb
-│       ├── 03_agriculture_eda.ipynb
-│       ├── 04_agriculture_optimization.ipynb
-│       ├── 05_agriculture_scenarios.ipynb
-│       ├── 06_agriculture_data_enrichment.ipynb
-│       ├── 07_agriculture_extended_optimization.ipynb
-│       ├── 08_agriculture_price_uncertainty.ipynb
-│       └── 09_agriculture_risk_optimization.ipynb
+│   │   ├── 01_agriculture_pdf_extraction.ipynb
+│   │   ├── 02_agriculture_costs_inventory.ipynb
+│   │   ├── 03_agriculture_eda.ipynb
+│   │   ├── 04_agriculture_optimization.ipynb
+│   │   ├── 05_agriculture_scenarios.ipynb
+│   │   ├── 06_agriculture_data_enrichment.ipynb
+│   │   ├── 07_agriculture_extended_optimization.ipynb
+│   │   ├── 08_agriculture_price_uncertainty.ipynb
+│   │   └── 09_agriculture_risk_optimization.ipynb
 │   └── integration/
 │       ├── 01_forecast_to_decision.ipynb
 │       ├── 02_integrated_optimization.ipynb
